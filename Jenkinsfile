@@ -787,6 +787,7 @@ pipeline {
                         UV_PYTHON_CACHE_DIR='/tmp/uvpython'
                         UV_CACHE_DIR='/tmp/uvcache'
                         UV_CONFIG_FILE=createUnixUvConfig()
+                        UV_PYTHON = "${config['default_python_version']}"
                     }
                     options {
                       retry(conditions: [agent()], count: 3)

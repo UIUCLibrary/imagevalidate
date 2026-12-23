@@ -1,5 +1,5 @@
 {
-  "default_python_version": "3.12",
+  "default_python_version": "3.14",
   "supporting": {
     "pythonVersions": {
       "macOS": ["3.11", "3.12", "3.13", "3.14+gil", "3.14t"],
