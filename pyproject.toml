@@ -122,6 +122,7 @@ skip = [
 ]
 build-verbosity = 1
 environment-pass = ["CONAN_COMPILER_LIBCXX", "CONAN_COMPILER_VERSION", "CONAN_USER_HOME", "PIP_EXTRA_INDEX_URL", "UV_EXTRA_INDEX_URL", "UV_INDEX_STRATEGY"]
+test-environment = { UV_EXTRA_INDEX_URL = "https://nexus.library.illinois.edu/repository/uiuc_prescon_python/simple" }
 
 [tool.cibuildwheel.windows]
 before-all = [
@@ -129,10 +130,11 @@ before-all = [
     'echo Conan user home: %CONAN_USER_HOME%',
     'echo Conan home: %CONAN_HOME%',
     'uv run --only-group=conan --with ninja --isolated conan profile detect --exist-ok',
-    'uv run --only-group=conan --with ninja --isolated conan install conanfile.py --build missing --conf=tools.cmake.cmaketoolchain:generator=Ninja -c tools.graph:skip_test=True',
+    'uv run --only-group=conan --with ninja --isolated conan install conanfile.py -pr:h {package}/ci/cibuildwheel/conan_profiles/windows/windows_host_profile.ini --build missing --conf=tools.cmake.cmaketoolchain:generator=Ninja -c tools.build:skip_test=True -c tools.graph:skip_test=True -c tools.microsoft.msbuild:vs_version=18',
 ]
 [tool.cibuildwheel.windows.environment]
-CONAN_USER_HOME="$TEMP/conan"
+CONAN_USER_HOME="$TEMP\\\\conan\\\\"
+CONAN_HOME="$TEMP\\\\conan\\\\.conan2\\\\"
 
 [tool.cibuildwheel.macos]
 before-all = [
@@ -165,7 +167,7 @@ before-all = [
     'echo "Conan user home: $CONAN_USER_HOME"',
     'echo "Conan home: $CONAN_HOME"',
     'uv run --only-group=conan --with ninja --isolated conan profile detect --exist-ok',
-    'uv run --only-group=conan --with ninja --isolated conan install conanfile.py -pr:h {package}/ci/cibuildwheel/conan_profiles/Linux/linux_build_profile.ini --build missing -of /tmp/ciwheelbuilder/uiucprescon_orc/tmp --conf=tools.cmake.cmaketoolchain:generator=Ninja',
+    'uv run --only-group=conan --with ninja --isolated conan install conanfile.py -pr:h {package}/ci/cibuildwheel/conan_profiles/Linux/linux_build_profile.ini --build missing -of /tmp/ciwheelbuilder/uiucprescon_orc/tmp --conf=tools.cmake.cmaketoolchain:generator=Ninja -c tools.graph:skip_test=True',
 
 ]
 
