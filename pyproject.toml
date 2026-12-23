@@ -39,7 +39,7 @@ Documentation = "https://www.library.illinois.edu/dccdocs/imagevalidate"
 Download = "https://github.com/UIUCLibrary/imagevalidate"
 
 [dependency-groups]
-docs = ["sphinx"]
+docs = ["sphinx; python_version>'3.12'"]
 type_checking = [
     "mypy",
     "lxml",
